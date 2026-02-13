@@ -122,3 +122,22 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Performance optimizations */
+img {
+  content-visibility: auto;
+}
+
+/* Optimize off-screen sections */
+section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
+
+/* GPU acceleration for transforms and animations */
+.glass-nav,
+.glass-panel,
+[class*="hover:"] {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
