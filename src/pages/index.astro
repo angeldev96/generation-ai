@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LandingNav from '../components/landing/LandingNav.astro';
+import HeroSection from '../components/landing/HeroSection.astro';
+import GallerySection from '../components/landing/GallerySection.astro';
+import CtaSection from '../components/landing/CtaSection.astro';
+import Footer from '../components/landing/Footer.astro';
+---
+
+<BaseLayout
+  title="Aether.ai — AI Creative Studio | Turn Dreams into Digital Reality"
+  description="The most elegant AI engine for romantic and ethereal video generation. Transform simple text into breathtaking visual masterpieces in seconds."
+  bodyClass="bg-background-light dark:bg-background-dark text-gray-900 dark:text-white font-display antialiased selection:bg-primary selection:text-white"
+>
+  <LandingNav />
+  <HeroSection />
+  <GallerySection />
+  <CtaSection />
+  <Footer />
+</BaseLayout>

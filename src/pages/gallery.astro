@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GalleryNav from '../components/gallery/GalleryNav.astro';
+import GalleryHeader from '../components/gallery/GalleryHeader.astro';
+import FilterToolbar from '../components/gallery/FilterToolbar.astro';
+import CreationCard from '../components/gallery/CreationCard.astro';
+import ProcessingCard from '../components/gallery/ProcessingCard.astro';
+import FailedCard from '../components/gallery/FailedCard.astro';
+---
+
+<BaseLayout
+  title="My Creations — DreamCanvas Gallery"
+  description="Browse your AI-generated artwork. Manage, download, and share your creative portfolio of images and videos."
+  bodyClass="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 min-h-screen transition-colors duration-300"
+  noindex={true}
+>
+  <GalleryNav />
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <GalleryHeader />
+    <FilterToolbar />
+
+    <!-- Gallery Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Card 1: Video -->
+      <CreationCard
+        type="video"
+        title="Liquid Dreams"
+        description="Abstract fluid simulation, neon lighting..."
+        image="https://lh3.googleusercontent.com/aida-public/AB6AXuBGSEzKCE4Z98Eq6xRK3x9cJwxsptHRnF7kdWZ7Wjhfg-jhWUOfSIGeOiHMS22KfxUkCHIZju7eGXd1SXCP_2u6avmYQDJg0F7CeIrElglLdabgDEf-ew7EJjS80gdG_bvVviAE2iYf37nLGzrbx7sFu5thNGxH7PFQxdLwmnYyal6J3hJU1IZpHu92OWZJ8D3xTA-YCu8jFjrzAugW-yL51eCU0IN2agMJkDd3YU0KNS20DfPsY3hjVl73vIqisRW2RzXGPCnonkUa"
+        imageAlt="Abstract flowing purple liquid"
+        time="2 hours ago"
+        size="4k • 00:12"
+      />
+      <!-- Card 2: Image -->
+      <CreationCard
+        type="image"
+        title="Neon Valkyrie"
+        description="Cyberpunk character portrait, cinematic..."
+        image="https://lh3.googleusercontent.com/aida-public/AB6AXuC8Q_VSrU23gGy_Z8SS3WyvHrAF6h0xhLR4BvoYBWdhGsS1cDRF0OFNT2nDKWK-PpQmOk4Gil6BwEkaXVwPRR72yjSD5jfA_4wwWDFcEcSAJpeBjV6KiHoO3WvV_KgLdEl93-QCIJ-ba7aMFFhgU6GVqWjZInOVJryguioahrg_aPBq21vMMdFyobNFdlqQ6iUX6u6xbJz0vWgbKXQyUQ0yn2YMgI3eq6VD5K8aSiSN_mfnYVsK5lNqMZYxv3uTvEsVMaM5UJ3Vxyw8"
+        imageAlt="Cyberpunk portrait of a woman"
+        time="5 hours ago"
+        size="1024x1024"
+        favorited={true}
+      />
+      <!-- Card 3: Image -->
+      <CreationCard
+        type="image"
+        title="Prism Core"
+        description="Minimalist 3d render, soft lighting, pastel..."
+        image="https://lh3.googleusercontent.com/aida-public/AB6AXuAxkBBEsv_Uo9732xNA3vhpXMC4yGqBatGQrA_2dA-0sznwdCj8-2WsWlt3bMreXV3Y7MGcSF9G2jA9bJffKWufimJACjEI0O1643eYajST_JwM_wKQVvu2pVCA8PUI0XbzlXJwFxAPgquQ-jaFIwxUYze1fdLf_T1ZDzT58bMxZjZgUh0fWdcOj5BR_zPaj0C5GarhXXjftJR1y8JbX7Gfx7JcU21SLuwu6EfCBZ2DXvO9_LiNU28B7OF0iYL4imdqD1SJsLjPYu6p"
+        imageAlt="Abstract geometric shapes"
+        time="Yesterday"
+        size="1920x1080"
+      />
+      <!-- Card 4: Video -->
+      <CreationCard
+        type="video"
+        title="Tokyo Night"
+        description="Dystopian city street, rain, neon signs..."
+        image="https://lh3.googleusercontent.com/aida-public/AB6AXuBirtxFQH1R5sPERfT8oSIX75YxYdJjm5jsh7_VBc_1q6X_rBl6k5QIb6gw7HO6xNja5TKvyaXSJsp5RvMPmCcvk3oVttqwv2M8Q-mTCdhHU6LJb3C-u0pRHCetwHxvAMSCJ0FKro0nKUyWV6Tc0VImf_EfJrrec2iHViu3T1Y9RnEAAA7jXdCGNsqwoIeetbS9c1EuyT95ZFBSIvc4VFmIufBxOufPg0GDNIey3zQXoB1yrGDwIlBzUqwPVyMpr4kMAoN0BnMQ2kjr"
+        imageAlt="Futuristic city street"
+        time="2 days ago"
+        size="4k • 00:08"
+      />
+      <!-- Card 5: Image -->
+      <CreationCard
+        type="image"
+        title="Cotton Candy"
+        description="Surreal clouds, pink and blue palette..."
+        image="https://lh3.googleusercontent.com/aida-public/AB6AXuB6EcjguIC4OHbC6jKzdFOWxhVrkTtsPldu5XT4nVkE-V-QwG2qApmVDbOyEBsIBGZw68OinjuQ_3fVw6We37bKoo5VvNjRKyGZPfLppwuVV2m6Deubep4zwzTGKHgymeYKzAIdBAQCZ6Ddaf7KzghFZWgWh-vwsNhWcdHbvHVWO0VFFTx2lJHLYDAs5vk7dPFiCRGpnyphWv7T91qBunMq8WuB-f1OLCfu9T1oCsD0JGqnNTUNQed6xIFyV6PCZtm8V07jBqdFqkbA"
+        imageAlt="Abstract pink cloud"
+        time="3 days ago"
+        size="1024x1024"
+      />
+      <!-- Card 6: Processing State -->
+      <ProcessingCard />
+      <!-- Card 7: Image -->
+      <CreationCard
+        type="image"
+        title="Renaissance Bot"
+        description="Oil painting style robot portrait..."
+        image="https://lh3.googleusercontent.com/aida-public/AB6AXuAxu6doGHPcz-xetbDgnevxC_bbHU6frgHj17C_HpLq-xVdZSgVMXWQMHqvN8_QgGH3KPz2BwAzPkCbBuWvKwL7Lqyqi8iWhyGDt8Q7-e9Yr99716irrAdCy1-zEez26a5DUdxNZNr7NyGkXO8jIMmfPjyK2N90gjMOXcMHns-AQh_z6v5RgoF49bEcVHZOe93Ja06ymlzDWxbe7iiWjFOsCa57lOcsUMrdzKB1zRSuNTmEAf26iZQGFR85GudrMD_s9GPOA5OGz2NS"
+        imageAlt="Artistic painting texture"
+        time="4 days ago"
+        size="1024x1024"
+      />
+      <!-- Card 8: Failed State -->
+      <FailedCard />
+    </div>
+
+    <!-- Pagination / Load More -->
+    <div class="mt-12 text-center pb-12">
+      <button class="group relative inline-flex items-center justify-center px-8 py-3 bg-surface-dark border border-primary/30 rounded-full text-white font-medium overflow-hidden transition-all hover:border-primary hover:shadow-lg hover:shadow-primary/20" aria-label="Load more creations">
+        <div class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-primary/10 to-transparent translate-x-[-100%] group-hover:animate-[shimmer_1.5s_infinite]"></div>
+        <span class="relative flex items-center gap-2">
+          Load More Creations
+          <span class="material-icons-round group-hover:translate-y-1 transition-transform">expand_more</span>
+        </span>
+      </button>
+      <p class="mt-4 text-xs text-gray-500">Showing 8 of 142 items</p>
+    </div>
+  </main>
+
+  <!-- Floating Action Button (Mobile) -->
+  <a href="/generate" class="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-xl shadow-primary/40 flex items-center justify-center z-50 hover:bg-primary-dark active:scale-95 transition-all" aria-label="Generate new creation">
+    <span class="material-icons-round text-2xl">add</span>
+  </a>
+</BaseLayout>

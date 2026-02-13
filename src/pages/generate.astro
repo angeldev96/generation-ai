@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkspaceHeader from '../components/generate/WorkspaceHeader.astro';
+import Sidebar from '../components/generate/Sidebar.astro';
+import CanvasPreview from '../components/generate/CanvasPreview.astro';
+import StylePresetsBar from '../components/generate/StylePresetsBar.astro';
+---
+
+<BaseLayout
+  title="Generate — Aether.ai Workspace"
+  description="Create stunning AI-generated images and videos. Upload a source, describe your vision, and let Aether transform it into art."
+  bodyClass="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-100 min-h-screen flex flex-col overflow-hidden selection:bg-primary selection:text-white"
+  noindex={true}
+>
+  <WorkspaceHeader />
+  <!-- Main Workspace -->
+  <main class="flex-1 flex overflow-hidden relative">
+    <!-- Ambient Background Glow -->
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <Sidebar />
+
+    <!-- Right Area: Canvas Preview -->
+    <section class="flex-1 relative flex flex-col">
+      <CanvasPreview />
+      <StylePresetsBar />
+    </section>
+  </main>
+</BaseLayout>

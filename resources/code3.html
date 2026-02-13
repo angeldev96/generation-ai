@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Creative Gallery</title>
+<!-- Google Fonts: Space Grotesk -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8c2bee",
+                        "primary-dark": "#6b1cb5",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                        "surface-dark": "#231630",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #191022; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3d2b50; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8c2bee; 
+        }
+        
+        .glass-panel {
+            background: rgba(35, 22, 48, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(140, 43, 238, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 min-h-screen transition-colors duration-300">
+<!-- Navigation Bar -->
+<nav class="sticky top-0 z-50 w-full glass-panel border-b border-primary/10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-20">
+<!-- Logo -->
+<div class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
+<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-purple-900 flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-icons-round text-white text-xl">auto_awesome</span>
+</div>
+<span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">DreamCanvas</span>
+</div>
+<!-- Desktop Menu -->
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-primary font-medium hover:text-primary transition-colors" href="#">Gallery</a>
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">Community</a>
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">Pricing</a>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-4">
+<button class="hidden md:flex items-center justify-center px-5 py-2.5 border border-transparent text-sm font-semibold rounded-full shadow-sm text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all shadow-primary/20 hover:shadow-primary/40">
+<span class="material-icons-round text-sm mr-2">add</span>
+                        Generate New
+                    </button>
+<!-- User Profile Dropdown Trigger -->
+<div class="relative ml-2">
+<div class="h-10 w-10 rounded-full ring-2 ring-primary/30 p-0.5 cursor-pointer hover:ring-primary transition-all overflow-hidden bg-surface-dark">
+<img alt="User avatar" class="h-full w-full rounded-full object-cover" data-alt="Portrait of a smiling woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSR3BOV5ChOUSsNRYHXkPI5oiNnhgk2Mng1XZ-ITA3oouJe1sxH9gqGBONY83gtbkJd7YrlhvZK2Gzd_pXK4YAMWO4Wf3Y8EaGvxX_hbgF7CzAj5ORw_tuYf6buJknlH4zLWhHeX9UN9szeqYDsEJ6BOkK3xNa5yf8vUfaBrNEDnq9vB6D6QEdETg8zYgsWBwqX6LgZAkdLlpfrPnTn0r86GBBAd8rBgU3dyTFUTcp0TboeKjOlLJ76soJKjd5wy6k14Gy4kKnXJBV"/>
+</div>
+<div class="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-green-400 border-2 border-background-dark"></div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-2">My Creations</h1>
+<p class="text-gray-500 dark:text-gray-400 max-w-xl">
+                    Explore your journey of imagination. 
+                    <span class="text-primary font-medium">142</span> items generated this month.
+                </p>
+</div>
+<!-- Storage Info Pill -->
+<div class="bg-primary/10 dark:bg-surface-dark px-4 py-2 rounded-full border border-primary/20 flex items-center gap-3">
+<span class="material-icons-round text-primary text-sm">cloud_queue</span>
+<div class="w-24 h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-purple-400 w-3/4 rounded-full"></div>
+</div>
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400">75% Full</span>
+</div>
+</div>
+<!-- Filter & Search Toolbar -->
+<div class="sticky top-24 z-40 mb-8">
+<div class="glass-panel p-2 rounded-xl flex flex-col md:flex-row items-center gap-2 shadow-xl shadow-black/20">
+<!-- Search -->
+<div class="relative w-full md:w-96 group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-icons-round text-gray-400 group-focus-within:text-primary transition-colors">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2.5 border-transparent bg-transparent text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-0 sm:text-sm font-medium" placeholder="Search prompts..." type="text"/>
+</div>
+<div class="w-px h-8 bg-gray-200 dark:bg-white/10 hidden md:block mx-2"></div>
+<!-- Filters Scrollable Area -->
+<div class="w-full overflow-x-auto flex items-center gap-2 pb-2 md:pb-0 scrollbar-hide">
+<!-- Active Filter -->
+<button class="whitespace-nowrap px-4 py-2 rounded-lg bg-primary text-white text-sm font-medium shadow-lg shadow-primary/25 transition-transform hover:scale-105">
+                        All Items
+                    </button>
+<!-- Inactive Filters -->
+<button class="whitespace-nowrap px-4 py-2 rounded-lg bg-transparent hover:bg-white/5 text-gray-600 dark:text-gray-300 text-sm font-medium transition-colors border border-transparent hover:border-primary/20">
+<span class="flex items-center gap-2"><span class="material-icons-round text-base">image</span> Images</span>
+</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-lg bg-transparent hover:bg-white/5 text-gray-600 dark:text-gray-300 text-sm font-medium transition-colors border border-transparent hover:border-primary/20">
+<span class="flex items-center gap-2"><span class="material-icons-round text-base">videocam</span> Videos</span>
+</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-lg bg-transparent hover:bg-white/5 text-gray-600 dark:text-gray-300 text-sm font-medium transition-colors border border-transparent hover:border-primary/20">
+                        Favorites
+                    </button>
+<div class="flex-grow"></div>
+<!-- Date Filter -->
+<button class="whitespace-nowrap px-3 py-2 rounded-lg bg-surface-dark text-gray-400 text-sm font-medium flex items-center gap-1 hover:text-white transition-colors ml-auto">
+                        Newest First <span class="material-icons-round text-base">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Gallery Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Card 1: Video -->
+<div class="group relative bg-surface-dark rounded-xl overflow-hidden shadow-lg hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300 border border-white/5">
+<div class="aspect-[4/5] relative overflow-hidden">
+<img alt="Abstract flowing purple liquid" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Abstract purple liquid waves" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGSEzKCE4Z98Eq6xRK3x9cJwxsptHRnF7kdWZ7Wjhfg-jhWUOfSIGeOiHMS22KfxUkCHIZju7eGXd1SXCP_2u6avmYQDJg0F7CeIrElglLdabgDEf-ew7EJjS80gdG_bvVviAE2iYf37nLGzrbx7sFu5thNGxH7PFQxdLwmnYyal6J3hJU1IZpHu92OWZJ8D3xTA-YCu8jFjrzAugW-yL51eCU0IN2agMJkDd3YU0KNS20DfPsY3hjVl73vIqisRW2RzXGPCnonkUa"/>
+<!-- Video Overlay -->
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+<div class="w-14 h-14 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center pl-1 shadow-xl shadow-primary/30 group-hover:scale-110 transition-transform">
+<span class="material-icons-round text-white text-3xl">play_arrow</span>
+</div>
+</div>
+<!-- Quick Actions (Hover) -->
+<div class="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity translate-x-2 group-hover:translate-x-0 duration-300">
+<button class="p-2 bg-black/50 backdrop-blur-md rounded-lg text-white hover:bg-primary hover:text-white transition-colors">
+<span class="material-icons-round text-sm">favorite_border</span>
+</button>
+<button class="p-2 bg-black/50 backdrop-blur-md rounded-lg text-white hover:bg-primary hover:text-white transition-colors">
+<span class="material-icons-round text-sm">download</span>
+</button>
+</div>
+</div>
+<div class="p-4 border-t border-white/5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-white font-medium truncate pr-2">Liquid Dreams</h3>
+<span class="text-xs text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">Video</span>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 truncate">Abstract fluid simulation, neon lighting...</p>
+<div class="mt-3 flex items-center justify-between text-xs text-gray-600 dark:text-gray-500">
+<span>2 hours ago</span>
+<span>4k • 00:12</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Image -->
+<div class="group relative bg-surface-dark rounded-xl overflow-hidden shadow-lg hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300 border border-white/5">
+<div class="aspect-[4/5] relative overflow-hidden">
+<img alt="Cyberpunk portrait of a woman" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Futuristic woman with neon glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8Q_VSrU23gGy_Z8SS3WyvHrAF6h0xhLR4BvoYBWdhGsS1cDRF0OFNT2nDKWK-PpQmOk4Gil6BwEkaXVwPRR72yjSD5jfA_4wwWDFcEcSAJpeBjV6KiHoO3WvV_KgLdEl93-QCIJ-ba7aMFFhgU6GVqWjZInOVJryguioahrg_aPBq21vMMdFyobNFdlqQ6iUX6u6xbJz0vWgbKXQyUQ0yn2YMgI3eq6VD5K8aSiSN_mfnYVsK5lNqMZYxv3uTvEsVMaM5UJ3Vxyw8"/>
+<!-- Quick Actions (Hover) -->
+<div class="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity translate-x-2 group-hover:translate-x-0 duration-300">
+<button class="p-2 bg-black/50 backdrop-blur-md rounded-lg text-white hover:bg-primary hover:text-white transition-colors">
+<span class="material-icons-round text-sm">favorite</span>
+</button>
+<button class="p-2 bg-black/50 backdrop-blur-md rounded-lg text-white hover:bg-primary hover:text-white transition-colors">
+<span class="material-icons-round text-sm">download</span>
+</button>
+</div>
+</div>
+<div class="p-4 border-t border-white/5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-white font-medium truncate pr-2">Neon Valkyrie</h3>
+<span class="text-xs text-gray-400 bg-white/5 px-2 py-0.5 rounded border border-white/10">Image</span>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 truncate">Cyberpunk character portrait, cinematic...</p>
+<div class="mt-3 flex items-center justify-between text-xs text-gray-600 dark:text-gray-500">
+<span>5 hours ago</span>
+<span>1024x1024</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Image -->
+<div class="group relative bg-surface-dark rounded-xl overflow-hidden shadow-lg hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300 border border-white/5">
+<div class="aspect-[4/5] relative overflow-hidden">
+<img alt="Abstract geometric shapes" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="3D geometric shapes rendering" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxkBBEsv_Uo9732xNA3vhpXMC4yGqBatGQrA_2dA-0sznwdCj8-2WsWlt3bMreXV3Y7MGcSF9G2jA9bJffKWufimJACjEI0O1643eYajST_JwM_wKQVvu2pVCA8PUI0XbzlXJwFxAPgquQ-jaFIwxUYze1fdLf_T1ZDzT58bMxZjZgUh0fWdcOj5BR_zPaj0C5GarhXXjftJR1y8JbX7Gfx7JcU21SLuwu6EfCBZ2DXvO9_LiNU28B7OF0iYL4imdqD1SJsLjPYu6p"/>
+<div class="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity translate-x-2 group-hover:translate-x-0 duration-300">
+<button class="p-2 bg-black/50 backdrop-blur-md rounded-lg text-white hover:bg-primary hover:text-white transition-colors">
+<span class="material-icons-round text-sm">favorite_border</span>
+</button>
+<button class="p-2 bg-black/50 backdrop-blur-md rounded-lg text-white hover:bg-primary hover:text-white transition-colors">
+<span class="material-icons-round text-sm">download</span>
+</button>
+</div>
+</div>
+<div class="p-4 border-t border-white/5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-white font-medium truncate pr-2">Prism Core</h3>
+<span class="text-xs text-gray-400 bg-white/5 px-2 py-0.5 rounded border border-white/10">Image</span>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 truncate">Minimalist 3d render, soft lighting, pastel...</p>
+<div class="mt-3 flex items-center justify-between text-xs text-gray-600 dark:text-gray-500">
+<span>Yesterday</span>
+<span>1920x1080</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Video -->
+<div class="group relative bg-surface-dark rounded-xl overflow-hidden shadow-lg hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300 border border-white/5">
+<div class="aspect-[4/5] relative overflow-hidden">
+<img alt="Futuristic city street" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Neon lit city street at night" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBirtxFQH1R5sPERfT8oSIX75YxYdJjm5jsh7_VBc_1q6X_rBl6k5QIb6gw7HO6xNja5TKvyaXSJsp5RvMPmCcvk3oVttqwv2M8Q-mTCdhHU6LJb3C-u0pRHCetwHxvAMSCJ0FKro0nKUyWV6Tc0VImf_EfJrrec2iHViu3T1Y9RnEAAA7jXdCGNsqwoIeetbS9c1EuyT95ZFBSIvc4VFmIufBxOufPg0GDNIey3zQXoB1yrGDwIlBzUqwPVyMpr4kMAoN0BnMQ2kjr"/>
+<!-- Video Overlay -->
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+<div class="w-14 h-14 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center pl-1 shadow-xl shadow-primary/30 group-hover:scale-110 transition-transform">
+<span class="material-icons-round text-white text-3xl">play_arrow</span>
+</div>
+</div>
+<div class="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity translate-x-2 group-hover:translate-x-0 duration-300">
+<button class="p-2 bg-black/50 backdrop-blur-md rounded-lg text-white hover:bg-primary hover:text-white transition-colors">
+<span class="material-icons-round text-sm">favorite_border</span>
+</button>
+<button class="p-2 bg-black/50 backdrop-blur-md rounded-lg text-white hover:bg-primary hover:text-white transition-colors">
+<span class="material-icons-round text-sm">download</span>
+</button>
+</div>
+</div>
+<div class="p-4 border-t border-white/5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-white font-medium truncate pr-2">Tokyo Night</h3>
+<span class="text-xs text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">Video</span>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 truncate">Dystopian city street, rain, neon signs...</p>
+<div class="mt-3 flex items-center justify-between text-xs text-gray-600 dark:text-gray-500">
+<span>2 days ago</span>
+<span>4k • 00:08</span>
+</div>
+</div>
+</div>
+<!-- Card 5: Image -->
+<div class="group relative bg-surface-dark rounded-xl overflow-hidden shadow-lg hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300 border border-white/5">
+<div class="aspect-[4/5] relative overflow-hidden">
+<img alt="Abstract pink cloud" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Pink and purple smoke cloud" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6EcjguIC4OHbC6jKzdFOWxhVrkTtsPldu5XT4nVkE-V-QwG2qApmVDbOyEBsIBGZw68OinjuQ_3fVw6We37bKoo5VvNjRKyGZPfLppwuVV2m6Deubep4zwzTGKHgymeYKzAIdBAQCZ6Ddaf7KzghFZWgWh-vwsNhWcdHbvHVWO0VFFTx2lJHLYDAs5vk7dPFiCRGpnyphWv7T91qBunMq8WuB-f1OLCfu9T1oCsD0JGqnNTUNQed6xIFyV6PCZtm8V07jBqdFqkbA"/>
+<div class="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity translate-x-2 group-hover:translate-x-0 duration-300">
+<button class="p-2 bg-black/50 backdrop-blur-md rounded-lg text-white hover:bg-primary hover:text-white transition-colors">
+<span class="material-icons-round text-sm">favorite_border</span>
+</button>
+<button class="p-2 bg-black/50 backdrop-blur-md rounded-lg text-white hover:bg-primary hover:text-white transition-colors">
+<span class="material-icons-round text-sm">download</span>
+</button>
+</div>
+</div>
+<div class="p-4 border-t border-white/5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-white font-medium truncate pr-2">Cotton Candy</h3>
+<span class="text-xs text-gray-400 bg-white/5 px-2 py-0.5 rounded border border-white/10">Image</span>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 truncate">Surreal clouds, pink and blue palette...</p>
+<div class="mt-3 flex items-center justify-between text-xs text-gray-600 dark:text-gray-500">
+<span>3 days ago</span>
+<span>1024x1024</span>
+</div>
+</div>
+</div>
+<!-- Card 6: Video (Processing State) -->
+<div class="group relative bg-surface-dark rounded-xl overflow-hidden shadow-lg border border-primary/30">
+<div class="aspect-[4/5] relative bg-gray-900 flex flex-col items-center justify-center p-6 text-center">
+<div class="relative w-16 h-16 mb-4">
+<div class="absolute inset-0 border-4 border-primary/20 rounded-full"></div>
+<div class="absolute inset-0 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+<span class="material-icons-round text-primary absolute inset-0 flex items-center justify-center animate-pulse">auto_awesome</span>
+</div>
+<h4 class="text-white font-medium mb-1">Generating...</h4>
+<p class="text-xs text-gray-400">Estimated time: 12s</p>
+<!-- Progress Bar -->
+<div class="w-full max-w-[140px] h-1 bg-gray-700 rounded-full mt-4 overflow-hidden">
+<div class="h-full bg-primary w-[60%] rounded-full animate-pulse"></div>
+</div>
+</div>
+<div class="p-4 border-t border-white/5 bg-primary/5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-gray-300 font-medium truncate pr-2">Cosmic Whale</h3>
+<span class="text-xs text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">Video</span>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 truncate">Space whale flying through nebula...</p>
+<div class="mt-3 flex items-center justify-between text-xs text-gray-600 dark:text-gray-500">
+<span class="text-primary">Processing</span>
+<span>--:--</span>
+</div>
+</div>
+</div>
+<!-- Card 7: Image -->
+<div class="group relative bg-surface-dark rounded-xl overflow-hidden shadow-lg hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300 border border-white/5">
+<div class="aspect-[4/5] relative overflow-hidden">
+<img alt="Artistic painting texture" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Oil painting abstract texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxu6doGHPcz-xetbDgnevxC_bbHU6frgHj17C_HpLq-xVdZSgVMXWQMHqvN8_QgGH3KPz2BwAzPkCbBuWvKwL7Lqyqi8iWhyGDt8Q7-e9Yr99716irrAdCy1-zEez26a5DUdxNZNr7NyGkXO8jIMmfPjyK2N90gjMOXcMHns-AQh_z6v5RgoF49bEcVHZOe93Ja06ymlzDWxbe7iiWjFOsCa57lOcsUMrdzKB1zRSuNTmEAf26iZQGFR85GudrMD_s9GPOA5OGz2NS"/>
+<div class="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity translate-x-2 group-hover:translate-x-0 duration-300">
+<button class="p-2 bg-black/50 backdrop-blur-md rounded-lg text-white hover:bg-primary hover:text-white transition-colors">
+<span class="material-icons-round text-sm">favorite_border</span>
+</button>
+<button class="p-2 bg-black/50 backdrop-blur-md rounded-lg text-white hover:bg-primary hover:text-white transition-colors">
+<span class="material-icons-round text-sm">download</span>
+</button>
+</div>
+</div>
+<div class="p-4 border-t border-white/5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-white font-medium truncate pr-2">Renaissance Bot</h3>
+<span class="text-xs text-gray-400 bg-white/5 px-2 py-0.5 rounded border border-white/10">Image</span>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 truncate">Oil painting style robot portrait...</p>
+<div class="mt-3 flex items-center justify-between text-xs text-gray-600 dark:text-gray-500">
+<span>4 days ago</span>
+<span>1024x1024</span>
+</div>
+</div>
+</div>
+<!-- Card 8: Image (Failed State) -->
+<div class="group relative bg-surface-dark rounded-xl overflow-hidden shadow-lg border border-red-500/20 opacity-80 hover:opacity-100 transition-opacity">
+<div class="aspect-[4/5] relative bg-red-900/10 flex flex-col items-center justify-center p-6 text-center">
+<span class="material-icons-round text-red-400 text-4xl mb-2">error_outline</span>
+<h4 class="text-red-200 font-medium text-sm">Generation Failed</h4>
+<button class="mt-4 px-4 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs rounded-lg border border-red-500/20 transition-colors">
+                        Retry Prompt
+                    </button>
+</div>
+<div class="p-4 border-t border-white/5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-gray-400 font-medium truncate pr-2 line-through">Forest Temple</h3>
+<span class="text-xs text-gray-500 bg-white/5 px-2 py-0.5 rounded border border-white/10">Image</span>
+</div>
+<p class="text-xs text-gray-600 dark:text-gray-500 truncate">Ancient temple in deep forest...</p>
+<div class="mt-3 flex items-center justify-between text-xs text-red-400/70">
+<span>Failed</span>
+<span>--</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination / Load More -->
+<div class="mt-12 text-center pb-12">
+<button class="group relative inline-flex items-center justify-center px-8 py-3 bg-surface-dark border border-primary/30 rounded-full text-white font-medium overflow-hidden transition-all hover:border-primary hover:shadow-lg hover:shadow-primary/20">
+<div class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-primary/10 to-transparent translate-x-[-100%] group-hover:animate-[shimmer_1.5s_infinite]"></div>
+<span class="relative flex items-center gap-2">
+                    Load More Creations
+                    <span class="material-icons-round group-hover:translate-y-1 transition-transform">expand_more</span>
+</span>
+</button>
+<p class="mt-4 text-xs text-gray-500">Showing 8 of 142 items</p>
+</div>
+</main>
+<!-- Floating Action Button (Mobile) -->
+<button class="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-xl shadow-primary/40 flex items-center justify-center z-50 hover:bg-primary-dark active:scale-95 transition-all">
+<span class="material-icons-round text-2xl">add</span>
+</button>
+</body></html>
