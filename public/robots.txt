@@ -1,0 +1,9 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Disallow authenticated pages
+Disallow: /generate
+Disallow: /gallery
+
+Sitemap: https://aether.ai/sitemap-index.xml

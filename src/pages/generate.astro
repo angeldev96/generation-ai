@@ -15,9 +15,8 @@ import StylePresetsBar from '../components/generate/StylePresetsBar.astro';
   <WorkspaceHeader />
   <!-- Main Workspace -->
   <main class="flex-1 flex overflow-hidden relative">
-    <!-- Ambient Background Glow -->
-    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] pointer-events-none"></div>
-    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <!-- Ambient Background Glow - Optimized with radial gradient instead of blur -->
+    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 25% 25%, rgba(140, 43, 238, 0.15) 0%, transparent 50%), radial-gradient(circle at 75% 75%, rgba(236, 72, 153, 0.08) 0%, transparent 50%);"></div>
 
     <Sidebar />
 

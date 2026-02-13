@@ -3,14 +3,18 @@ import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 
+import sitemap from '@astrojs/sitemap';
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://aether.ai',
   compressHTML: true,
+
   prefetch: {
     prefetchAll: true,
     defaultStrategy: 'viewport',
   },
+
   image: {
     service: {
       entrypoint: 'astro/assets/services/sharp',
@@ -26,6 +30,7 @@ export default defineConfig({
       },
     ],
   },
+
   vite: {
     plugins: [tailwindcss()],
     build: {
@@ -37,4 +42,10 @@ export default defineConfig({
       },
     },
   },
+
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/generate') && !page.includes('/gallery'),
+    }),
+  ],
 });
